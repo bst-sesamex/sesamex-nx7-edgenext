@@ -1,0 +1,89 @@
+schema: 1
+name: sesamex-nx7-edgenext
+chip: NX-7100-D032-L
+bstnnx: bst_ai_tools 2.2.0-a2000l (BSTNNX FP16)
+bsnnrt: 0.13 (board libbsnnrt v1.5.7)
+precision: f16
+input:
+  size:
+  - 256
+  - 256
+  format: RGB
+  mean: 0.485/0.456/0.406
+  scale: 1/256 then (x-mean)/std
+task:
+  description: "EdgeNeXt: efficiently blended depth-wise convs and self-attention; split-depth-wise + modified MBConv hybrid across 4 stages."
+  chips:
+    a2000l:
+    - variant: edgenext_xx_small.in1k
+      params_m: 1.33
+      fps_sampbench: 1138.56
+      files:
+        metadata.bin:
+          size: 231
+          sha256: 7da89ed58c0b0d7b6cd8021bec9719eec18bc6463c07e40c2b2b69fd5dbcf6d3
+        weight_0.bin:
+          size: 7500896
+          sha256: e65bc7c900cb26a81f999c86b47a40d365d76741572a87eebe3ff0dc8829666b
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 244440
+          sha256: c41c51315a39a762ae142c15536047b9e9c0ecdc1d72ff36a63ad8a453b2a19a
+        rvv_lib.bin:
+          size: 163840
+          sha256: 6ea522e7296c9e1ebf6a6ba917ac5ce5af73de107865522a328505cb31544a58
+      validation:
+        method: board package vs upstream ONNX (onnxruntime FP32) per-tensor, ImageNet-1k val 100 imgs seed 0
+        min_cosine: 0.999874
+        max_mae: 0.006655
+        result: PASS
+    - variant: edgenext_x_small.in1k
+      params_m: 2.34
+      fps_sampbench: 992.53
+      files:
+        metadata.bin:
+          size: 230
+          sha256: 7a7d6c8e465828132762135a87e21d4bf7486a62463b54e5701b7daad2b791dd
+        weight_0.bin:
+          size: 10393216
+          sha256: 5885d8cb75c26f6e2bc0150cf7379af098fd1aa82f87f36855d1fa28975b6b0f
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 275620
+          sha256: 8b1b8f496776c68ce98fad66c4e172f931ad255023f3dbe8eeca150e857c6098
+        rvv_lib.bin:
+          size: 163840
+          sha256: 6ea522e7296c9e1ebf6a6ba917ac5ce5af73de107865522a328505cb31544a58
+      validation:
+        method: board package vs upstream ONNX (onnxruntime FP32) per-tensor, ImageNet-1k val 100 imgs seed 0
+        min_cosine: 0.999819
+        max_mae: 0.005742
+        result: PASS
+    - variant: edgenext_small.usi_in1k
+      params_m: 5.59
+      fps_sampbench: 903.83
+      files:
+        metadata.bin:
+          size: 232
+          sha256: 1835a0bf2824c8fee2a8b54e5715e06bf8aa0118fae25d996b2604f80761650f
+        weight_0.bin:
+          size: 16425632
+          sha256: 421fb3b7f90263c37b105ed45f175a03484d4cc6f840e08888b45d4dd32b3c97
+        weight_1.bin:
+          size: 0
+          sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        low_level_dag_0.bin:
+          size: 284448
+          sha256: 3d446f74e68501d5c936b21673e5374bbe853e2cc7af6dc0bda53fb74ccc5e97
+        rvv_lib.bin:
+          size: 163840
+          sha256: 6ea522e7296c9e1ebf6a6ba917ac5ce5af73de107865522a328505cb31544a58
+      validation:
+        method: board package vs upstream ONNX (onnxruntime FP32) per-tensor, ImageNet-1k val 100 imgs seed 0
+        min_cosine: 0.999944
+        max_mae: 0.004149
+        result: PASS

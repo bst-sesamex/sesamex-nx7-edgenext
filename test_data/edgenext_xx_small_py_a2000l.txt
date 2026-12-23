@@ -1,0 +1,6 @@
+-> Classification top5:
+  goldfish                       id=  1  p=0.9751
+  axolotl                        id= 29  p=0.0026
+  anemone_fish                   id=393  p=0.0023
+  fiddler_crab                   id=120  p=0.0008
+  pill_bottle                    id=720  p=0.0005

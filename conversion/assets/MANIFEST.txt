@@ -1,0 +1,16 @@
+# EdgeNeXt conversion assets - upstream checkpoints (timm safetensors) and exported ONNX
+#
+# The checkpoints and ONNX files below ARE stored in Git so the repo is
+# self-contained: conversion -> compile -> board test can be reproduced from
+# this repository alone. Sizes and SHA256 are listed for verification
+# (checked by ../../tools/verify_assets.py). The ONNX can also be
+# regenerated from the checkpoints with the export script in this folder.
+#
+# file                                           size  sha256
+# ---------------------------------------  ----------  ----------------------------------------------------------------
+pt/edgenext_small.usi_in1k.safetensors     22368078  14d824931ca7f09e631c90347253bbc7a925ad017a02d7b8bf6e13b872d8059b
+pt/edgenext_x_small.in1k.safetensors        9367762  acc97b0fe8f75f4a7fca77b4769550bf35de2755ee743467bf6fffc038fd5837
+pt/edgenext_xx_small.in1k.safetensors       5324082  73c3aa9ed636622ddd270c9fd52f206ed1b5b46ba86ad1cb2ec508f4558da9e9
+onnx/edgenext_small.usi_in1k.onnx          22492132  a8244f8314ddc5074667c4885bb6abf2580c3804e07b407633b3eb424fa1c63c
+onnx/edgenext_x_small.in1k.onnx             9491930  9ff50d08beeb2dccce60012496a4e9b88a28c7fb33771aabaf52f0bf96936eff
+onnx/edgenext_xx_small.in1k.onnx            5429334  2813678881e5a7019042ecd435a3cec081f5ca8da06aa4e935f30531eaad90d1
